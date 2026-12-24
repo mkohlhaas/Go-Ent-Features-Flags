@@ -70,6 +70,17 @@ Open `feature.go` to see every registered `Feature` and its `Name`, `Stage`, and
 
 There is also one internal (not user-facing) flag: `sql/multischema` (Beta), enabled automatically by the storage driver.
 
+### Feature flag stages
+
+| Stage | Meaning |
+|-------|---------|
+| **Experimental** | In development, actively being tested in the integration environment. |
+| **Alpha** | Initial development finished, tested on the Ent team's infra, but breaking changes to the API are expected. |
+| **Beta** | Added to the entgo.io documentation; no breaking changes are expected. |
+| **Stable** | Running for a while on Ent infra; considered production-ready. |
+
+The stage is informational — it reflects API stability guarantees, not whether the feature works. For example, `privacy` is **Alpha** because its public API may still change before reaching Beta/Stable, even though it works correctly (as shown by `main.go`).
+
 ## How to enable a flag
 
 Add `--feature <name>` to the `//go:generate` directive in `ent/generate.go`:
