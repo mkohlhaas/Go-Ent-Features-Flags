@@ -16,6 +16,9 @@
 # Test binary, built with `go test -c`
 *.test
 
+# Built binary from `make build`
+/feature-flags
+
 # Output of the go coverage tool, specifically when used with LiteIDE
 *.out
 
