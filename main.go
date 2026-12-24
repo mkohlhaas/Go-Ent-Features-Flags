@@ -12,8 +12,8 @@ import (
 
 	"feature-flags/ent"
 	"feature-flags/ent/privacy"
-	"feature-flags/ent/viewer"
 	_ "feature-flags/ent/runtime"
+	"feature-flags/ent/viewer"
 
 	_ "github.com/mattn/go-sqlite3"
 )
@@ -23,7 +23,11 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed opening connection to sqlite: %v", err)
 	}
-	defer client.Close()
+	defer func() {
+		if err := client.Close(); err != nil {
+			log.Fatalf("failed closing client: %v", err)
+		}
+	}()
 
 	ctx := context.Background()
 
