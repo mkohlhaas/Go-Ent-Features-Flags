@@ -2,7 +2,10 @@ module feature-flags
 
 go 1.27.5
 
-require entgo.io/ent v0.14.6
+require (
+	entgo.io/ent v0.14.6
+	github.com/mattn/go-sqlite3 v1.14.28
+)
 
 require (
 	ariga.io/atlas v0.36.2-0.20250730182955-2c6300d0a3e1 // indirect
