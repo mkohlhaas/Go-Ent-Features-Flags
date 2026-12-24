@@ -43,7 +43,7 @@ Open `feature.go` to see every registered `Feature` and its `Name`, `Stage`, and
 
 | Flag | Stage | Default | What it enables |
 |------|-------|---------|-----------------|
-| `privacy` | Alpha | false | Privacy layer for queries and mutations |
+| [`privacy`](https://entgo.io/docs/privacy/) | Alpha | false | Privacy layer for queries and mutations |
 | `intercept` | Alpha | false | Interceptors helper package |
 | `entql` | Experimental | false | Dynamic runtime filtering (EntQL) |
 | `namedges` | Experimental | false | Preload edges with custom names |
