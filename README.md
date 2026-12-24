@@ -36,8 +36,8 @@ Open `feature.go` to see every registered `Feature` and its `Name`, `Stage`, and
 
 ### 3. Official documentation
 
-- Feature Flags: https://entgo.io/docs/feature-flags
-- Code Generation: https://entgo.io/docs/code-gen
+- [Feature Flags](https://entgo.io/docs/feature-flags/)
+- [Code Generation](https://entgo.io/docs/code-gen/)
 
 ## Available feature flags (ent v0.14.6)
 
