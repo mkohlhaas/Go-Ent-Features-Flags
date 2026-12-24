@@ -47,21 +47,21 @@ func do(ctx context.Context, client *ent.Client) error {
 	if err := client.User.Create().Exec(ctx); !errors.Is(err, privacy.Deny) {
 		return fmt.Errorf("expect operation to fail, but got %w", err)
 	}
-	fmt.Println("create without viewer: denied (expected)")
+	fmt.Println("create without viewer: denied  (expected)")
 
 	// Apply the same operation with "Admin" role.
 	admin := viewer.NewContext(ctx, viewer.UserViewer{Role: viewer.Admin})
 	if err := client.User.Create().Exec(admin); err != nil {
 		return fmt.Errorf("expect operation to pass, but got %w", err)
 	}
-	fmt.Println("create with admin: allowed (expected)")
+	fmt.Println("create with admin:     allowed (expected)")
 
 	// Apply the same operation with "View" role.
 	viewOnly := viewer.NewContext(ctx, viewer.UserViewer{Role: viewer.View})
 	if err := client.User.Create().Exec(viewOnly); !errors.Is(err, privacy.Deny) {
 		return fmt.Errorf("expect operation to fail, but got %w", err)
 	}
-	fmt.Println("create with view-only: denied (expected)")
+	fmt.Println("create with view-only: denied  (expected)")
 
 	// Allow all viewers to query users (AlwaysAllowRule).
 	for _, c := range []context.Context{ctx, viewOnly, admin} {
