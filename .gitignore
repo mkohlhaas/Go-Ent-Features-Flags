@@ -35,7 +35,7 @@ go.work
 /ent/migrate
 /ent/mutation.go
 /ent/predicate
-/ent/privacy/privacy.go
+/ent/privacy
 /ent/runtime
 /ent/runtime.go
 /ent/tx.go
